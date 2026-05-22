@@ -49,22 +49,22 @@ const ExperienceSection = () => {
                       initial={{ opacity: 0, x: -30 }}
                       animate={isInView ? { opacity: 1, x: 0 } : {}}
                       transition={{ duration: 0.6, delay: index * 0.15 }}
-                      className="relative pl-16"
+                      className="relative pl-14 sm:pl-16 min-w-0"
                     >
                       {/* Timeline dot */}
                       <div className="absolute left-0 w-12 h-12 rounded-full bg-primary/10 border-4 border-background flex items-center justify-center">
                         <IconComponent className="w-5 h-5 text-primary" />
                       </div>
 
-                      <div className="glass-card p-6 rounded-2xl hover-glow">
-                        <div className="flex flex-wrap items-center gap-3 mb-2">
-                          <h3 className="font-display font-bold text-lg">{exp.role}</h3>
-                          <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs">
+                      <div className="glass-card p-4 sm:p-6 rounded-2xl hover-glow min-w-0 overflow-hidden">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-3 mb-2 min-w-0">
+                          <h3 className="font-display font-bold text-base sm:text-lg break-words min-w-0 flex-1">{exp.role}</h3>
+                          <span className="self-start sm:self-auto shrink-0 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs whitespace-nowrap">
                             {exp.period}
                           </span>
                         </div>
-                        <p className="text-primary font-medium mb-3">{exp.company}</p>
-                        <p className="text-sm text-muted-foreground">{exp.description}</p>
+                        <p className="text-primary font-medium mb-3 break-words">{exp.company}</p>
+                        <p className="text-sm text-muted-foreground break-words">{exp.description}</p>
                       </div>
                     </motion.div>
                   );
@@ -99,22 +99,22 @@ const ExperienceSection = () => {
                       initial={{ opacity: 0, x: -30 }}
                       animate={isInView ? { opacity: 1, x: 0 } : {}}
                       transition={{ duration: 0.6, delay: 0.3 + index * 0.15 }}
-                      className="relative pl-16"
+                      className="relative pl-14 sm:pl-16 min-w-0"
                     >
                       {/* Timeline dot */}
                       <div className="absolute left-0 w-12 h-12 rounded-full bg-accent/10 border-4 border-background flex items-center justify-center">
                         <IconComponent className="w-5 h-5 text-accent" />
                       </div>
 
-                      <div className="glass-card p-6 rounded-2xl hover-glow">
-                        <div className="flex flex-wrap items-center gap-3 mb-2">
-                          <h3 className="font-display font-bold text-lg">{exp.role}</h3>
-                          <span className="px-2 py-0.5 rounded-full bg-accent/10 text-accent text-xs">
+                      <div className="glass-card p-4 sm:p-6 rounded-2xl hover-glow min-w-0 overflow-hidden">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-3 mb-2 min-w-0">
+                          <h3 className="font-display font-bold text-base sm:text-lg break-words min-w-0 flex-1">{exp.role}</h3>
+                          <span className="self-start sm:self-auto shrink-0 px-2 py-0.5 rounded-full bg-accent/10 text-accent text-xs whitespace-nowrap">
                             {exp.period}
                           </span>
                         </div>
-                        <p className="text-accent font-medium mb-3">{exp.company}</p>
-                        <p className="text-sm text-muted-foreground">{exp.description}</p>
+                        <p className="text-accent font-medium mb-3 break-words">{exp.company}</p>
+                        <p className="text-sm text-muted-foreground break-words">{exp.description}</p>
                       </div>
                     </motion.div>
                   );
