@@ -67,11 +67,8 @@ const ContactSection = () => {
     }
   };
 
-  const contactInfo = [
-    { icon: Phone, label: 'Phone', value: personalInfo?.phone },
-    { icon: Mail, label: 'Email', value: personalInfo?.email },
-    { icon: MapPin, label: 'Address', value: personalInfo?.address },
-  ];
+
+
 
   return (
     <motion.section 
