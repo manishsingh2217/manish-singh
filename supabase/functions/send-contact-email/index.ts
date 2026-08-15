@@ -15,34 +15,68 @@ interface ContactEmailRequest {
   message: string;
 }
 
+const escapeHtml = (value: string): string =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 const handler = async (req: Request): Promise<Response> => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
-  try {
-    const { name, email, message }: ContactEmailRequest = await req.json();
+  const badRequest = (error: string) =>
+    new Response(JSON.stringify({ error }), {
+      status: 400,
+      headers: { "Content-Type": "application/json", ...corsHeaders },
+    });
 
-    // Validate inputs
-    if (!name || !email || !message) {
-      return new Response(
-        JSON.stringify({ error: "Name, email, and message are required" }),
-        {
-          status: 400,
-          headers: { "Content-Type": "application/json", ...corsHeaders },
-        }
-      );
+  try {
+    // Reject oversized payloads before parsing
+    const contentLength = Number(req.headers.get("content-length") ?? "0");
+    if (contentLength > 10_000) {
+      return badRequest("Request payload is too large");
     }
 
-    console.log("Sending contact email from:", name, email);
+    const body: Partial<ContactEmailRequest> = await req.json();
+
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+
+    // Validate inputs (server-side, mirrors the client limits)
+    if (!name || !email || !message) {
+      return badRequest("Name, email, and message are required");
+    }
+    if (name.length > 100) {
+      return badRequest("Name must be 100 characters or less");
+    }
+    if (email.length > 254 || !EMAIL_RE.test(email)) {
+      return badRequest("A valid email address is required");
+    }
+    if (message.length > 2000) {
+      return badRequest("Message must be 2000 characters or less");
+    }
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeMessage = escapeHtml(message);
+
+    console.log("Sending contact email from:", safeName);
 
     // Send notification email to site owner
     // Note: Using Resend signup email until domain is verified
     const emailResponse = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
       to: ["manishupwala731@gmail.com"],
-      subject: `New Contact Form Message from ${name}`,
+      subject: `New Contact Form Message from ${name.replace(/[\r\n]/g, " ")}`,
+      reply_to: email,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #333; border-bottom: 2px solid #6366f1; padding-bottom: 10px;">
@@ -50,13 +84,13 @@ const handler = async (req: Request): Promise<Response> => {
           </h2>
           
           <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <p style="margin: 10px 0;"><strong>Name:</strong> ${name}</p>
-            <p style="margin: 10px 0;"><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+            <p style="margin: 10px 0;"><strong>Name:</strong> ${safeName}</p>
+            <p style="margin: 10px 0;"><strong>Email:</strong> ${safeEmail}</p>
           </div>
           
           <div style="background-color: #fff; padding: 20px; border: 1px solid #e9ecef; border-radius: 8px;">
             <h3 style="color: #6366f1; margin-top: 0;">Message:</h3>
-            <p style="line-height: 1.6; color: #333; white-space: pre-wrap;">${message}</p>
+            <p style="line-height: 1.6; color: #333; white-space: pre-wrap;">${safeMessage}</p>
           </div>
           
           <p style="color: #666; font-size: 12px; margin-top: 20px;">
