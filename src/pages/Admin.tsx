@@ -65,6 +65,7 @@ const Admin = () => {
     address: '',
     cv_url: '',
     profile_image: '',
+    availability_status: 'Available for work',
     stats_projects: 0,
     stats_experience: '',
     stats_clients: 0,
@@ -89,6 +90,7 @@ const Admin = () => {
         address: personalInfo.address || '',
         cv_url: personalInfo.cv_url || '',
         profile_image: personalInfo.profile_image || '',
+        availability_status: personalInfo.availability_status || 'Available for work',
         stats_projects: personalInfo.stats_projects || 0,
         stats_experience: personalInfo.stats_experience || '',
         stats_clients: personalInfo.stats_clients || 0,
@@ -151,6 +153,7 @@ const Admin = () => {
       address: infoForm.address,
       cv_url: infoForm.cv_url,
       profile_image: infoForm.profile_image,
+      availability_status: infoForm.availability_status,
       stats_projects: infoForm.stats_projects,
       stats_experience: infoForm.stats_experience,
       stats_clients: infoForm.stats_clients,
@@ -177,6 +180,7 @@ const Admin = () => {
         address: infoForm.address,
         cv_url: infoForm.cv_url,
         profile_image: infoForm.profile_image,
+        availability_status: infoForm.availability_status,
         stats_projects: infoForm.stats_projects,
         stats_experience: infoForm.stats_experience,
         stats_clients: infoForm.stats_clients,
@@ -315,6 +319,30 @@ const Admin = () => {
                 </div>
               ) : (
                 <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2">
+                  <div className="space-y-2 sm:col-span-2">
+                    <Label className="text-sm">Availability status (badge on profile card)</Label>
+                    <div className="flex flex-wrap gap-2">
+                      {['Available for work', 'Working', 'Open to opportunities', 'Not available'].map((opt) => (
+                        <Button
+                          key={opt}
+                          type="button"
+                          size="sm"
+                          variant={infoForm.availability_status === opt ? 'default' : 'outline'}
+                          className="rounded-full text-xs"
+                          onClick={() => setInfoForm({ ...infoForm, availability_status: opt })}
+                        >
+                          {opt}
+                        </Button>
+                      ))}
+                    </div>
+                    <Input
+                      value={infoForm.availability_status}
+                      onChange={(e) => setInfoForm({ ...infoForm, availability_status: e.target.value })}
+                      placeholder="Custom status"
+                      maxLength={60}
+                      className="text-sm"
+                    />
+                  </div>
                   <div className="space-y-2">
                     <Label className="text-sm">Name</Label>
                     <Input

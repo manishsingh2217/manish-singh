@@ -93,6 +93,7 @@ export const personalInfoSchema = z.object({
   stats_experience: optionalText(50),
   stats_clients: z.number().int().min(0).max(100000),
   stats_awards: z.number().int().min(0).max(100000),
+  availability_status: shortText('Availability status', 60),
 });
 
 /** First validation message, or null when valid. */

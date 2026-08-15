@@ -56,6 +56,7 @@ export type Database = {
       personal_info: {
         Row: {
           address: string | null
+          availability_status: string
           bio: string | null
           created_at: string
           cv_url: string | null
@@ -74,6 +75,7 @@ export type Database = {
         }
         Insert: {
           address?: string | null
+          availability_status?: string
           bio?: string | null
           created_at?: string
           cv_url?: string | null
@@ -92,6 +94,7 @@ export type Database = {
         }
         Update: {
           address?: string | null
+          availability_status?: string
           bio?: string | null
           created_at?: string
           cv_url?: string | null
@@ -306,6 +309,7 @@ export type Database = {
     Views: {
       personal_info_public: {
         Row: {
+          availability_status: string | null
           bio: string | null
           created_at: string | null
           cv_url: string | null
@@ -322,6 +326,7 @@ export type Database = {
           updated_at: string | null
         }
         Insert: {
+          availability_status?: string | null
           bio?: string | null
           created_at?: string | null
           cv_url?: string | null
@@ -338,6 +343,7 @@ export type Database = {
           updated_at?: string | null
         }
         Update: {
+          availability_status?: string | null
           bio?: string | null
           created_at?: string | null
           cv_url?: string | null

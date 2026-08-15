@@ -12,6 +12,7 @@ export interface PersonalInfo {
   address: string | null;
   cv_url: string | null;
   profile_image: string | null;
+  availability_status: string | null;
   stats_projects: number;
   stats_experience: string;
   stats_clients: number;

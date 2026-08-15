@@ -7,7 +7,10 @@ import { usePersonalInfo, useProjects, useExperiences, useSkills } from "@/hooks
 import { Skeleton } from "@/components/ui/skeleton";
 import ContactSection from "@/components/ContactSection";
 
-const INITIAL_PROJECTS_SHOWN = 4;
+// First project renders as a full-width feature tile; the rest sit in a
+// 2-column grid, so we always keep the non-feature count even.
+const INITIAL_PROJECTS_SHOWN = 5;
+const PROJECTS_STEP = 4;
 
 const TypewriterText = ({ texts }: { texts: string[] }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -84,6 +87,13 @@ const MainContent = () => {
   const workExperiences = experiences?.filter((exp) => exp.type === "work") || [];
   const education = experiences?.filter((exp) => exp.type === "education") || [];
   const visibleProjects = projects?.filter((p) => !p.coming_soon) || [];
+
+  // Feature card + an even number of grid cards, unless everything is shown.
+  const shownCount = (() => {
+    const cap = Math.min(projectsToShow, visibleProjects.length);
+    if (cap >= visibleProjects.length) return visibleProjects.length;
+    return cap > 1 && (cap - 1) % 2 !== 0 ? cap - 1 : cap;
+  })();
 
   return (
     <div className="space-y-16 sm:space-y-24">
@@ -213,7 +223,7 @@ const MainContent = () => {
         ) : (
           <>
             <div className="grid md:grid-cols-2 gap-5">
-              {visibleProjects.slice(0, projectsToShow).map((project, index) => {
+              {visibleProjects.slice(0, shownCount).map((project, index) => {
                 const isFeature = index === 0;
                 return (
                   <motion.a
@@ -263,11 +273,11 @@ const MainContent = () => {
               })}
             </div>
 
-            {visibleProjects.length > projectsToShow && (
+            {visibleProjects.length > shownCount && (
               <div className="flex justify-center pt-2">
                 <Button
                   variant="outline"
-                  onClick={() => setProjectsToShow((prev) => prev + 4)}
+                  onClick={() => setProjectsToShow((prev) => prev + PROJECTS_STEP)}
                   className="rounded-full border-primary/25 bg-transparent px-6 text-primary hover:bg-primary/10 hover:text-primary"
                 >
                   <ChevronDown className="mr-2 h-4 w-4" />

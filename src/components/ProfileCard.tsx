@@ -52,7 +52,7 @@ const ProfileCard = () => {
         <img
           src={personalInfo.profile_image || '/placeholder.svg'}
           alt={personalInfo.name}
-          className="relative w-full aspect-square object-cover rounded-[1.5rem] ring-1 ring-foreground/10"
+          className="relative w-full aspect-square min-h-[16rem] sm:min-h-[20rem] lg:min-h-0 object-cover rounded-[1.5rem] ring-1 ring-foreground/10"
         />
       </div>
 
@@ -60,7 +60,9 @@ const ProfileCard = () => {
       <div className="relative z-10 flex justify-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5">
           <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
-          <span className="text-[0.65rem] uppercase tracking-[0.2em] text-primary">Available for work</span>
+          <span className="text-[0.65rem] uppercase tracking-[0.2em] text-primary text-center">
+            {personalInfo.availability_status || 'Available for work'}
+          </span>
         </div>
       </div>
 
