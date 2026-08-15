@@ -1,30 +1,43 @@
-# Contact Section Redesign — Kinetic Amber Glass
+# Full Website Makeover — Kinetic Amber Glass
 
-Rebuild the Contact section of the portfolio to match the selected direction: a single large glass panel split into an editorial left column and a minimal underline form on the right.
+Apply the design direction you picked for Contact ("Kinetic Amber Glass") across the whole portfolio, so every section shares one modern, editorial dark-glass language instead of the current uniform stacked cards.
 
-## What changes
+## Design language (locked across all sections)
 
-- One rounded glass container (very large radius, soft border, backdrop blur) with two amber radial glows bleeding in from the top-left and bottom-right corners.
-- Left column:
-  - Small pill badge "Get In Touch" in amber.
-  - Oversized headline "Let's build something great." with "something" in an amber gradient.
-  - Short supporting line of copy.
-  - "Email Me Directly" label above the live email address (pulled from the CMS) as a large mailto link with an arrow that slides on hover.
-- Right column:
-  - Name and Email side by side, Message below — all minimal underline fields (no boxed inputs), with uppercase micro-labels that turn amber on focus and the underline warming to amber.
-  - Amber "Send Message" button with a light sweep on hover and a press-in effect, keeping the existing "Sending…" state.
-- Mobile: the two columns stack, the divider moves to a bottom border, padding and headline size scale down, and the email address wraps without overflowing.
+- Near-black background with two soft amber radial glows per major surface.
+- Large-radius glass panels (heavy blur, hairline light border), no heavy boxes.
+- Uppercase amber pill badges as section eyebrows, oversized tight-tracking display headings with one word in an amber gradient.
+- Amber primary accents, arrow/hover micro-interactions, press-in buttons.
+- Underline-style form fields instead of boxed inputs.
 
-## What stays the same
+## Section-by-section
 
-- Existing send-message behaviour: validation, the backend email function call, success/error toasts, and disabled state while sending.
-- Only the email is shown publicly; phone and address stay admin-only.
-- Section id `#contact` so nav links keep working.
+- **Profile sidebar** — glass panel with glow, larger avatar treatment, refined role/location rows, cleaner social row and CV button.
+- **Navbar** — slimmer floating pill with amber active indicator and blur.
+- **About** — eyebrow badge + large headline, bio as editorial two-column text on desktop.
+- **Services** — asymmetric glass tiles with amber icon chips and hover lift, instead of equal grey cards.
+- **Skills** — grouped by category with amber-tinted chips and subtle hover glow.
+- **Experience / Education timeline** — keep the current mobile-safe wrapping, restyle the rail and dots in amber with glass cards.
+- **Projects** — larger feature card for the first project, smaller cards after, amber tech-stack chips, hover reveal for links; keep the load-more logic.
+- **Contact** — the selected split panel: editorial left column with the mailto email, underline form on the right.
+- **Footer + floating contact button** — matched to the new accent and spacing.
+- **Resources page** — same panel/typography treatment so it doesn't look off-brand.
+
+## Behaviour that does not change
+
+CMS data loading, admin pages, contact form submit and validation, load-more, routing, and the email-only public contact info all stay exactly as they are.
+
+## Responsiveness
+
+Every section rechecked at mobile, tablet and desktop widths: stacked columns, scaled headings, no overflow on long text or emails.
+
+## Screenshots
+
+After building, I capture each section at desktop and mobile widths and post them in chat for review.
 
 ## Technical notes
 
-- Edit `src/components/ContactSection.tsx` only; keep `usePersonalInfo`, the submit handler, and toast logic untouched.
-- Use existing semantic tokens (`primary`, `background`, `foreground`, `muted-foreground`, `border`) rather than hardcoded amber/neutral classes, since the theme's primary already is the amber accent.
-- Replace the shadcn `Input`/`Textarea` box styling with underline variants via className overrides; keep the components themselves.
-- Animate entrance and hover with the framer-motion already in the file.
-- After building, capture a screenshot of the section at desktop and mobile widths and share it.
+- Add the new tokens (glow, glass surface, gradient text) to `index.css` / `tailwind.config.ts`; components use semantic tokens only, no hardcoded colors.
+- Files touched: `ProfileCard`, `Navbar`, `AboutSection`, `ServicesSection`, `SkillsSection`, `ExperienceSection`, `ProjectsSection`, `ContactSection`, `Footer`, `FloatingContactButton`, `MainContent`, `pages/Resources.tsx`.
+- Framer Motion already in use for entrance/hover animation; keep animation subtle and reduced-motion friendly.
+- Screenshots captured with a headless browser against the local preview.
