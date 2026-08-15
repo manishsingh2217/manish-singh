@@ -277,7 +277,7 @@ const MainContent = () => {
               <div className="flex justify-center pt-2">
                 <Button
                   variant="outline"
-                  onClick={() => setProjectsToShow((prev) => prev + 4)}
+                  onClick={() => setProjectsToShow((prev) => prev + PROJECTS_STEP)}
                   className="rounded-full border-primary/25 bg-transparent px-6 text-primary hover:bg-primary/10 hover:text-primary"
                 >
                   <ChevronDown className="mr-2 h-4 w-4" />
