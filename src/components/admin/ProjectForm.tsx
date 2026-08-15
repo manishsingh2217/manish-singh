@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import type { Project } from '@/hooks/useCMSData';
+import { projectSchema, firstIssue, safeErrorMessage } from '@/lib/validation';
 
 interface ProjectFormProps {
   project?: Project | null;
@@ -62,6 +63,13 @@ const ProjectForm = ({ project, onClose }: ProjectFormProps) => {
       display_order: form.display_order,
     };
 
+    const parsed = projectSchema.safeParse(projectData);
+    if (!parsed.success) {
+      setSaving(false);
+      toast.error(firstIssue(parsed) as string);
+      return;
+    }
+
     let error;
 
     if (project) {
@@ -80,7 +88,7 @@ const ProjectForm = ({ project, onClose }: ProjectFormProps) => {
     setSaving(false);
 
     if (error) {
-      toast.error('Failed to save project: ' + error.message);
+      toast.error(safeErrorMessage(error, 'Failed to save project. Please try again.'));
     } else {
       toast.success(project ? 'Project updated!' : 'Project created!');
       queryClient.invalidateQueries({ queryKey: ['projects'] });

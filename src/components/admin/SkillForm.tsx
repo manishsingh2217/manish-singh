@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import type { Skill } from '@/hooks/useCMSData';
+import { skillSchema, firstIssue, safeErrorMessage } from '@/lib/validation';
 
 interface SkillFormProps {
   skill?: Skill | null;
@@ -58,6 +59,13 @@ const SkillForm = ({ skill, onClose }: SkillFormProps) => {
       display_order: form.display_order,
     };
 
+    const parsed = skillSchema.safeParse(skillData);
+    if (!parsed.success) {
+      setSaving(false);
+      toast.error(firstIssue(parsed) as string);
+      return;
+    }
+
     let error;
 
     if (skill) {
@@ -76,7 +84,7 @@ const SkillForm = ({ skill, onClose }: SkillFormProps) => {
     setSaving(false);
 
     if (error) {
-      toast.error('Failed to save: ' + error.message);
+      toast.error(safeErrorMessage(error, 'Failed to save skill. Please try again.'));
     } else {
       toast.success(skill ? 'Skill updated!' : 'Skill created!');
       queryClient.invalidateQueries({ queryKey: ['skills'] });
