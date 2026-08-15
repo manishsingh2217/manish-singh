@@ -309,6 +309,7 @@ export type Database = {
           bio: string | null
           created_at: string | null
           cv_url: string | null
+          email: string | null
           id: string | null
           location: string | null
           name: string | null
@@ -324,6 +325,7 @@ export type Database = {
           bio?: string | null
           created_at?: string | null
           cv_url?: string | null
+          email?: string | null
           id?: string | null
           location?: string | null
           name?: string | null
@@ -339,6 +341,7 @@ export type Database = {
           bio?: string | null
           created_at?: string | null
           cv_url?: string | null
+          email?: string | null
           id?: string | null
           location?: string | null
           name?: string | null
