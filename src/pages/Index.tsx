@@ -28,10 +28,12 @@ const Index = () => {
         <link rel="canonical" href="https://manish-singh.com" />
       </Helmet>
 
-      <div className="relative min-h-screen overflow-hidden bg-background">
-        {/* Ambient page glows */}
-        <div className="amber-orb-soft -top-40 left-1/4 h-[28rem] w-[28rem]" />
-        <div className="amber-orb-soft top-[45%] -right-40 h-[26rem] w-[26rem]" />
+      <div className="relative min-h-screen bg-background">
+        {/* Ambient page glows — clipped in their own layer so sticky still works */}
+        <div className="pointer-events-none fixed inset-0 overflow-hidden">
+          <div className="amber-orb-soft -top-40 left-1/4 h-[28rem] w-[28rem]" />
+          <div className="amber-orb-soft top-[45%] -right-40 h-[26rem] w-[26rem]" />
+        </div>
 
         <div className="relative z-10">
           <Navbar />
@@ -50,8 +52,8 @@ const Index = () => {
           <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-20">
             <div className="flex flex-col lg:flex-row gap-6 lg:gap-10">
               {/* Left Sidebar - Profile Card */}
-              <aside className="w-full lg:w-72 xl:w-80 lg:flex-shrink-0">
-                <div className="lg:sticky lg:top-24">
+              <aside className="w-full lg:w-80 xl:w-[22rem] lg:flex-shrink-0 lg:self-start lg:sticky lg:top-24">
+                <div>
                   <ProfileCard />
                 </div>
               </aside>
