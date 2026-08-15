@@ -59,16 +59,35 @@ export interface SocialLink {
   display_order: number;
 }
 
+// Public portfolio data — reads the restricted view which excludes
+// private contact details (email, phone, address).
 export const usePersonalInfo = () => {
   return useQuery({
     queryKey: ['personal-info'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('personal_info_public' as never)
+        .select('*')
+        .limit(1)
+        .maybeSingle();
+      
+      if (error) throw error;
+      return (data ?? null) as unknown as PersonalInfo | null;
+    },
+  });
+};
+
+// Admin-only — reads the full record (requires admin role via RLS).
+export const usePersonalInfoAdmin = () => {
+  return useQuery({
+    queryKey: ['personal-info-admin'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('personal_info')
         .select('*')
         .limit(1)
         .maybeSingle();
-      
+
       if (error) throw error;
       return data as PersonalInfo | null;
     },
