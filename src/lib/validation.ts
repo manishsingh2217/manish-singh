@@ -67,7 +67,7 @@ export const skillSchema = z.object({
 
 export const socialLinkSchema = z.object({
   platform: shortText('Platform', 60),
-  url: urlSchema.min(1, { message: 'URL is required' }),
+  url: z.string().trim().min(1, { message: 'URL is required' }).pipe(urlSchema),
   icon: shortText('Icon', 50),
   display_order: displayOrder,
 });
