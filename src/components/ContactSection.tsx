@@ -103,10 +103,10 @@ const ContactSection = () => {
               </p>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-foreground/10 bg-foreground/[0.03] px-4 py-3 text-sm sm:text-base font-medium text-foreground transition-colors duration-300 hover:border-primary/40 hover:text-primary"
+                className="flex w-full items-center gap-3 rounded-2xl border border-foreground/10 bg-foreground/[0.03] px-4 py-3 text-[0.8rem] sm:text-sm font-medium text-foreground transition-colors duration-300 hover:border-primary/40 hover:text-primary"
               >
                 <Mail className="h-4 w-4 shrink-0 text-primary" />
-                <span className="min-w-0 truncate">{personalInfo.email}</span>
+                <span className="min-w-0 flex-1 leading-relaxed [overflow-wrap:anywhere]">{personalInfo.email}</span>
                 <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
             </div>
