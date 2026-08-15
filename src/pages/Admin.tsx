@@ -14,6 +14,7 @@ import { toast } from 'sonner';
 import { Loader2, Plus, Trash2, Save, LogOut, Home, Shield, Pencil, Link2, Upload, FileText, X, Download } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { personalInfoSchema, firstIssue, safeErrorMessage } from '@/lib/validation';
 import ProjectForm from '@/components/admin/ProjectForm';
 import ExperienceForm from '@/components/admin/ExperienceForm';
 import SkillForm from '@/components/admin/SkillForm';
@@ -123,7 +124,7 @@ const Admin = () => {
       setResourceDescription('');
       setResourceFile(null);
     } catch (error: any) {
-      toast.error(error.message || 'Failed to upload resource');
+      toast.error(safeErrorMessage(error, 'Failed to upload resource. Please try again.'));
     }
   };
 
@@ -133,19 +134,42 @@ const Admin = () => {
       await deleteResourceMutation.mutateAsync(resource);
       toast.success('Resource deleted');
     } catch (error: any) {
-      toast.error(error.message || 'Failed to delete resource');
+      toast.error(safeErrorMessage(error, 'Failed to delete resource. Please try again.'));
     }
   };
 
   const handleSavePersonalInfo = async () => {
     if (!personalInfo?.id) return;
+
+    const payload = {
+      name: infoForm.name,
+      roles: infoForm.roles.split(',').map(r => r.trim()).filter(Boolean),
+      location: infoForm.location,
+      bio: infoForm.bio,
+      email: infoForm.email,
+      phone: infoForm.phone,
+      address: infoForm.address,
+      cv_url: infoForm.cv_url,
+      profile_image: infoForm.profile_image,
+      stats_projects: infoForm.stats_projects,
+      stats_experience: infoForm.stats_experience,
+      stats_clients: infoForm.stats_clients,
+      stats_awards: infoForm.stats_awards,
+    };
+
+    const parsed = personalInfoSchema.safeParse(payload);
+    if (!parsed.success) {
+      toast.error(firstIssue(parsed) as string);
+      return;
+    }
+
     setSaving(true);
 
     const { error } = await supabase
       .from('personal_info')
       .update({
         name: infoForm.name,
-        roles: infoForm.roles.split(',').map(r => r.trim()),
+        roles: infoForm.roles.split(',').map(r => r.trim()).filter(Boolean),
         location: infoForm.location,
         bio: infoForm.bio,
         email: infoForm.email,
@@ -163,7 +187,7 @@ const Admin = () => {
     setSaving(false);
 
     if (error) {
-      toast.error('Failed to save: ' + error.message);
+      toast.error(safeErrorMessage(error, 'Failed to save changes. Please try again.'));
     } else {
       toast.success('Personal info saved successfully!');
       queryClient.invalidateQueries({ queryKey: ['personal-info'] });

@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import type { Experience } from '@/hooks/useCMSData';
+import { experienceSchema, firstIssue, safeErrorMessage } from '@/lib/validation';
 
 interface ExperienceFormProps {
   experience?: Experience | null;
@@ -61,6 +62,13 @@ const ExperienceForm = ({ experience, onClose }: ExperienceFormProps) => {
       display_order: form.display_order,
     };
 
+    const parsed = experienceSchema.safeParse(expData);
+    if (!parsed.success) {
+      setSaving(false);
+      toast.error(firstIssue(parsed) as string);
+      return;
+    }
+
     let error;
 
     if (experience) {
@@ -79,7 +87,7 @@ const ExperienceForm = ({ experience, onClose }: ExperienceFormProps) => {
     setSaving(false);
 
     if (error) {
-      toast.error('Failed to save: ' + error.message);
+      toast.error(safeErrorMessage(error, 'Failed to save experience. Please try again.'));
     } else {
       toast.success(experience ? 'Experience updated!' : 'Experience created!');
       queryClient.invalidateQueries({ queryKey: ['experiences'] });

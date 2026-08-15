@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import type { SocialLink } from '@/hooks/useCMSData';
+import { socialLinkSchema, firstIssue, safeErrorMessage } from '@/lib/validation';
 
 interface SocialLinkFormProps {
   socialLink?: SocialLink | null;
@@ -51,6 +52,13 @@ const SocialLinkForm = ({ socialLink, onClose }: SocialLinkFormProps) => {
       display_order: form.display_order,
     };
 
+    const parsed = socialLinkSchema.safeParse(linkData);
+    if (!parsed.success) {
+      setSaving(false);
+      toast.error(firstIssue(parsed) as string);
+      return;
+    }
+
     let error;
 
     if (socialLink) {
@@ -69,7 +77,7 @@ const SocialLinkForm = ({ socialLink, onClose }: SocialLinkFormProps) => {
     setSaving(false);
 
     if (error) {
-      toast.error('Failed to save: ' + error.message);
+      toast.error(safeErrorMessage(error, 'Failed to save link. Please try again.'));
     } else {
       toast.success(socialLink ? 'Link updated!' : 'Link created!');
       queryClient.invalidateQueries({ queryKey: ['social-links'] });
