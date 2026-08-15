@@ -28,46 +28,58 @@ const Index = () => {
         <link rel="canonical" href="https://manish-singh.com" />
       </Helmet>
 
-      <div className="min-h-screen bg-background">
-        <Navbar />
-        {/* Admin Link */}
-        {user && isAdmin && (
-          <div className="fixed top-4 right-4 z-50">
-            <Button variant="outline" size="sm" asChild>
-              <Link to="/admin">
-                <Settings className="w-4 h-4 mr-2" />
-                Admin
-              </Link>
-            </Button>
-          </div>
-        )}
+      <div className="relative min-h-screen overflow-hidden bg-background">
+        {/* Ambient page glows */}
+        <div className="amber-orb-soft -top-40 left-1/4 h-[28rem] w-[28rem]" />
+        <div className="amber-orb-soft top-[45%] -right-40 h-[26rem] w-[26rem]" />
 
-        <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8 lg:py-16">
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-            {/* Left Sidebar - Profile Card */}
-            <aside className="w-full lg:w-72 xl:w-80 lg:flex-shrink-0">
-              <div className="lg:sticky lg:top-8">
-                <ProfileCard />
-              </div>
-            </aside>
+        <div className="relative z-10">
+          <Navbar />
+          {/* Admin Link */}
+          {user && isAdmin && (
+            <div className="fixed top-4 right-4 z-50">
+              <Button variant="outline" size="sm" className="rounded-full" asChild>
+                <Link to="/admin">
+                  <Settings className="w-4 h-4 mr-2" />
+                  Admin
+                </Link>
+              </Button>
+            </div>
+          )}
 
-            {/* Main Content */}
-            <main className="flex-1 min-w-0">
-              <MainContent />
-            </main>
+          <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-20">
+            <div className="flex flex-col lg:flex-row gap-6 lg:gap-10">
+              {/* Left Sidebar - Profile Card */}
+              <aside className="w-full lg:w-72 xl:w-80 lg:flex-shrink-0">
+                <div className="lg:sticky lg:top-24">
+                  <ProfileCard />
+                </div>
+              </aside>
+
+              {/* Main Content */}
+              <main className="flex-1 min-w-0">
+                <MainContent />
+              </main>
+            </div>
           </div>
+
+          {/* Footer */}
+          <footer className="mt-20 border-t border-foreground/5 py-10">
+            <div className="container mx-auto flex flex-col items-center gap-2 px-4 text-center">
+              <span className="text-lg font-display font-semibold tracking-tight text-foreground">
+                {personalInfo?.name || 'Manish Singh'}
+              </span>
+              <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground/60">
+                © {new Date().getFullYear()} — All rights reserved
+              </p>
+            </div>
+          </footer>
+
+          {/* Floating Contact Button */}
+          <FloatingContactButton />
         </div>
-
-        {/* Footer */}
-        <footer className="border-t border-border/50 py-8 mt-16">
-          <div className="container mx-auto px-4 text-center text-muted-foreground">
-            <p>© {new Date().getFullYear()} {personalInfo?.name || 'Manish Singh'}. All rights reserved.</p>
-          </div>
-        </footer>
-
-        {/* Floating Contact Button */}
-        <FloatingContactButton />
       </div>
+
     </>
   );
 };

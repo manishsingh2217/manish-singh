@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { usePersonalInfo } from '@/hooks/useCMSData';
-import { Mail, Send } from 'lucide-react';
+import { Mail, Send, ArrowRight } from 'lucide-react';
 
 const ContactSection = () => {
   const ref = useRef(null);
@@ -71,102 +71,116 @@ const ContactSection = () => {
 
 
   return (
-    <motion.section 
-      id="contact" 
-      className="space-y-6" 
+    <motion.section
+      id="contact"
+      className="scroll-mt-24"
       ref={ref}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6 }}
     >
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-secondary/50 flex items-center justify-center">
-          <Mail className="w-5 h-5 text-primary" />
-        </div>
-        <h2 className="text-xl font-display font-semibold">Contact</h2>
-      </div>
+      <div className="glass-panel rounded-[2rem] sm:rounded-[2.5rem] grid grid-cols-1 lg:grid-cols-12">
+        <div className="amber-orb -top-24 -left-24 h-72 w-72" />
+        <div className="amber-orb-soft -bottom-24 -right-24 h-72 w-72" />
 
-      <div className="glass-card rounded-xl p-6 space-y-6">
-        <h3 className="text-2xl font-display font-bold text-center">Let's Get in Touch!</h3>
-
-        {personalInfo?.email && (
-          <motion.a
-            href={`mailto:${personalInfo.email}`}
-            initial={{ opacity: 0, y: 12 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            whileHover={{ y: -3 }}
-            className="group relative block overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-secondary/30 to-transparent p-5 sm:p-6 transition-colors hover:border-primary/50"
-          >
-            <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/20 blur-3xl transition-opacity duration-500 opacity-60 group-hover:opacity-100" />
-            <div className="relative flex flex-col sm:flex-row sm:items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/15 ring-1 ring-primary/30 transition-transform duration-300 group-hover:scale-105">
-                <Mail className="h-6 w-6 text-primary" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[0.7rem] uppercase tracking-[0.18em] text-muted-foreground">Email me at</p>
-                <p className="mt-1 break-all text-base sm:text-lg font-medium text-foreground">
-                  {personalInfo.email}
-                </p>
-              </div>
-              <span className="hidden sm:flex items-center gap-2 text-sm text-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                Write <Send className="h-4 w-4" />
-              </span>
-            </div>
-          </motion.a>
-        )}
-
-
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
-            <Input 
-              placeholder="Your Name" 
-              required 
-              className="bg-secondary/30 border-border/50"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              maxLength={100}
-              disabled={isSubmitting}
-            />
-            <Input 
-              type="email" 
-              placeholder="Your Email" 
-              required 
-              className="bg-secondary/30 border-border/50"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              disabled={isSubmitting}
-            />
+        {/* Left — invitation */}
+        <div className="relative z-10 lg:col-span-5 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 border-b lg:border-b-0 lg:border-r border-foreground/5">
+          <div>
+            <span className="eyebrow mb-6">Get in touch</span>
+            <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-[1.05] tracking-tight text-foreground">
+              Let's build{' '}
+              <span className="text-amber-gradient">something</span> great.
+            </h2>
+            <p className="mt-5 text-muted-foreground/80 text-base leading-relaxed max-w-sm">
+              Have a project in mind, or just want to talk data? Drop me a line.
+            </p>
           </div>
-          <Textarea 
-            placeholder="Your Message" 
-            rows={4} 
-            required 
-            className="bg-secondary/30 border-border/50"
-            value={formData.message}
-            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            maxLength={2000}
-            disabled={isSubmitting}
-          />
-          <Button 
-            type="submit" 
-            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? (
-              "Sending..."
-            ) : (
-              <>
-                <Send className="mr-2 h-4 w-4" />
-                Send Message
-              </>
-            )}
-          </Button>
-        </form>
+
+          {personalInfo?.email && (
+            <div className="group">
+              <p className="text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground/70 mb-2">
+                Email me directly
+              </p>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="inline-flex items-start gap-2 text-lg sm:text-xl lg:text-2xl font-medium text-foreground transition-colors duration-300 hover:text-primary group-hover:text-primary break-all"
+              >
+                {personalInfo.email}
+                <ArrowRight className="mt-1.5 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </a>
+            </div>
+          )}
+        </div>
+
+        {/* Right — form */}
+        <div className="relative z-10 lg:col-span-7 p-7 sm:p-10 lg:p-12">
+          <form onSubmit={handleSubmit} className="space-y-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+              <div className="group">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.2em] text-muted-foreground/70 mb-2 transition-colors group-focus-within:text-primary">
+                  Full name
+                </label>
+                <Input
+                  placeholder="John Doe"
+                  required
+                  className="field-underline"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  maxLength={100}
+                  disabled={isSubmitting}
+                />
+              </div>
+              <div className="group">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.2em] text-muted-foreground/70 mb-2 transition-colors group-focus-within:text-primary">
+                  Email address
+                </label>
+                <Input
+                  type="email"
+                  placeholder="john@company.com"
+                  required
+                  className="field-underline"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  disabled={isSubmitting}
+                />
+              </div>
+            </div>
+
+            <div className="group">
+              <label className="block text-[0.65rem] font-medium uppercase tracking-[0.2em] text-muted-foreground/70 mb-2 transition-colors group-focus-within:text-primary">
+                Message
+              </label>
+              <Textarea
+                placeholder="Tell me about your project..."
+                rows={4}
+                required
+                className="field-underline resize-none"
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                maxLength={2000}
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div className="pt-2">
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="group relative w-full sm:w-auto overflow-hidden rounded-2xl bg-primary px-10 py-6 text-base font-bold text-primary-foreground transition-transform hover:bg-primary active:scale-95"
+              >
+                <span className="pointer-events-none absolute left-0 top-0 -mt-1 h-48 w-48 -translate-x-8 -translate-y-24 rotate-45 bg-primary-foreground/20 transition-transform duration-500 ease-out group-hover:translate-x-0" />
+                <span className="relative flex items-center gap-2">
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                  <Send className="h-4 w-4" />
+                </span>
+              </Button>
+            </div>
+          </form>
+        </div>
       </div>
     </motion.section>
   );
 };
+
 
 export default ContactSection;

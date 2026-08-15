@@ -160,6 +160,87 @@
     @apply bg-glass/40 backdrop-blur-xl border border-border/50 shadow-xl;
   }
 
+  /* ── Kinetic Amber Glass ─────────────────────────────── */
+
+  .glass-panel {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      160deg,
+      hsl(var(--foreground) / 0.05),
+      hsl(var(--foreground) / 0.015)
+    );
+    border: 1px solid hsl(var(--foreground) / 0.08);
+    backdrop-filter: blur(28px);
+    box-shadow: 0 30px 80px -40px hsl(0 0% 0% / 0.8);
+  }
+
+  .glass-tile {
+    position: relative;
+    overflow: hidden;
+    background: hsl(var(--foreground) / 0.03);
+    border: 1px solid hsl(var(--foreground) / 0.07);
+    backdrop-filter: blur(18px);
+    transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .glass-tile:hover {
+    background: hsl(var(--foreground) / 0.05);
+    border-color: hsl(var(--primary) / 0.35);
+    box-shadow: 0 24px 60px -30px hsl(var(--primary) / 0.45);
+  }
+
+  .amber-orb {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    filter: blur(90px);
+    background: hsl(var(--primary) / 0.18);
+  }
+
+  .amber-orb-soft {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    filter: blur(110px);
+    background: hsl(var(--primary) / 0.09);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.22em];
+    color: hsl(var(--primary));
+    background: hsl(var(--primary) / 0.1);
+    border: 1px solid hsl(var(--primary) / 0.22);
+  }
+
+  .text-amber-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      180deg,
+      hsl(var(--primary)),
+      hsl(var(--primary) / 0.65)
+    );
+  }
+
+  .field-underline {
+    @apply w-full rounded-none border-0 border-b bg-transparent px-0 py-3 text-base md:text-lg text-foreground shadow-none;
+    border-color: hsl(var(--foreground) / 0.12);
+    transition: border-color 0.3s ease;
+  }
+
+  .field-underline:focus,
+  .field-underline:focus-visible {
+    outline: none;
+    box-shadow: none;
+    border-color: hsl(var(--primary));
+  }
+
+  .field-underline::placeholder {
+    color: hsl(var(--foreground) / 0.25);
+  }
+
+
   .aurora-gradient {
     background: radial-gradient(
       ellipse 80% 50% at 50% -20%,
