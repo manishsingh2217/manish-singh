@@ -42,34 +42,36 @@ const ProfileCard = () => {
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.6 }}
-      className="glass-card rounded-2xl p-6 space-y-6"
+      className="glass-panel rounded-[2rem] p-6 space-y-6"
     >
+      <div className="amber-orb -top-20 -right-16 h-48 w-48" />
+
       {/* Profile Image */}
-      <div className="relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-xl blur-xl" />
+      <div className="relative z-10">
+        <div className="absolute -inset-2 rounded-[1.75rem] bg-primary/20 blur-2xl" />
         <img
           src={personalInfo.profile_image || '/placeholder.svg'}
           alt={personalInfo.name}
-          className="relative w-full aspect-square object-cover rounded-xl"
+          className="relative w-full aspect-square object-cover rounded-[1.5rem] ring-1 ring-foreground/10"
         />
       </div>
 
       {/* Available Badge */}
-      <div className="flex justify-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 border border-border/50">
-          <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-          <span className="text-sm text-muted-foreground">Available for work</span>
+      <div className="relative z-10 flex justify-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5">
+          <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+          <span className="text-[0.65rem] uppercase tracking-[0.2em] text-primary">Available for work</span>
         </div>
       </div>
 
       {/* Name */}
-      <h2 className="text-2xl font-display font-bold text-center text-foreground">
+      <h2 className="relative z-10 text-2xl font-display font-bold text-center tracking-tight text-foreground">
         {personalInfo.name}
       </h2>
 
       {/* Social Links */}
       {!loadingSocial && socialLinks && (
-        <div className="flex justify-center gap-2">
+        <div className="relative z-10 flex justify-center gap-2">
           {socialLinks.map((link) => {
             const Icon = iconMap[link.icon] || Instagram;
             return (
@@ -78,7 +80,8 @@ const ProfileCard = () => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-secondary/50 border border-border/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 hover:border-primary/30 transition-all duration-300"
+                aria-label={link.platform}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.03] text-muted-foreground/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
               >
                 <Icon className="w-4 h-4" />
               </a>
@@ -88,11 +91,11 @@ const ProfileCard = () => {
       )}
 
       {/* CTA Buttons */}
-      <div className="grid grid-cols-2 gap-2 w-full overflow-hidden">
+      <div className="relative z-10 grid grid-cols-2 gap-2 w-full overflow-hidden">
         <Button
           variant="outline"
           size="sm"
-          className="w-full border-border/50 hover:bg-secondary/50 px-2 py-2 text-[10px] lg:text-xs"
+          className="w-full rounded-full border-foreground/15 bg-transparent px-2 py-2 text-[10px] lg:text-xs hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
           asChild
         >
           <a
@@ -107,7 +110,7 @@ const ProfileCard = () => {
         </Button>
         <Button
           size="sm"
-          className="w-full bg-primary hover:bg-primary/90 text-primary-foreground px-2 py-2 text-[10px] lg:text-xs"
+          className="w-full rounded-full bg-primary px-2 py-2 text-[10px] lg:text-xs text-primary-foreground hover:bg-primary/90"
           onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
         >
           <Mail className="w-3 h-3 lg:w-4 lg:h-4 shrink-0" />
@@ -119,3 +122,4 @@ const ProfileCard = () => {
 };
 
 export default ProfileCard;
+
