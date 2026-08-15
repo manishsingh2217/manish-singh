@@ -7,7 +7,10 @@ import { usePersonalInfo, useProjects, useExperiences, useSkills } from "@/hooks
 import { Skeleton } from "@/components/ui/skeleton";
 import ContactSection from "@/components/ContactSection";
 
-const INITIAL_PROJECTS_SHOWN = 4;
+// First project renders as a full-width feature tile; the rest sit in a
+// 2-column grid, so we always keep the non-feature count even.
+const INITIAL_PROJECTS_SHOWN = 5;
+const PROJECTS_STEP = 4;
 
 const TypewriterText = ({ texts }: { texts: string[] }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
