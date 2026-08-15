@@ -88,6 +88,13 @@ const MainContent = () => {
   const education = experiences?.filter((exp) => exp.type === "education") || [];
   const visibleProjects = projects?.filter((p) => !p.coming_soon) || [];
 
+  // Feature card + an even number of grid cards, unless everything is shown.
+  const shownCount = (() => {
+    const cap = Math.min(projectsToShow, visibleProjects.length);
+    if (cap >= visibleProjects.length) return visibleProjects.length;
+    return cap > 1 && (cap - 1) % 2 !== 0 ? cap - 1 : cap;
+  })();
+
   return (
     <div className="space-y-16 sm:space-y-24">
       {/* Hero */}
@@ -216,7 +223,7 @@ const MainContent = () => {
         ) : (
           <>
             <div className="grid md:grid-cols-2 gap-5">
-              {visibleProjects.slice(0, projectsToShow).map((project, index) => {
+              {visibleProjects.slice(0, shownCount).map((project, index) => {
                 const isFeature = index === 0;
                 return (
                   <motion.a
@@ -266,7 +273,7 @@ const MainContent = () => {
               })}
             </div>
 
-            {visibleProjects.length > projectsToShow && (
+            {visibleProjects.length > shownCount && (
               <div className="flex justify-center pt-2">
                 <Button
                   variant="outline"
