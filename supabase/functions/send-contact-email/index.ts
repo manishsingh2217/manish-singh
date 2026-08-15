@@ -101,22 +101,10 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     // Check if Resend returned an error
-    if (emailResponse.error) {
-      console.error("Resend error:", emailResponse.error);
+    if (emailResponse.error || !emailResponse.data?.id) {
+      console.error("Resend error:", emailResponse.error ?? emailResponse);
       return new Response(
-        JSON.stringify({ error: emailResponse.error.message || "Failed to send email" }),
-        {
-          status: 500,
-          headers: { "Content-Type": "application/json", ...corsHeaders },
-        }
-      );
-    }
-
-    // Verify we got a successful response with an ID
-    if (!emailResponse.data?.id) {
-      console.error("No email ID returned:", emailResponse);
-      return new Response(
-        JSON.stringify({ error: "Email sending failed - no confirmation received" }),
+        JSON.stringify({ error: "Failed to send email. Please try again later." }),
         {
           status: 500,
           headers: { "Content-Type": "application/json", ...corsHeaders },
@@ -130,10 +118,10 @@ const handler = async (req: Request): Promise<Response> => {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Error in send-contact-email function:", error);
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: "Unable to send your message right now. Please try again later." }),
       {
         status: 500,
         headers: { "Content-Type": "application/json", ...corsHeaders },
