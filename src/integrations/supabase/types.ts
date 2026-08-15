@@ -304,16 +304,57 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      personal_info_public: {
+        Row: {
+          bio: string | null
+          created_at: string | null
+          cv_url: string | null
+          id: string | null
+          location: string | null
+          name: string | null
+          profile_image: string | null
+          roles: string[] | null
+          stats_awards: number | null
+          stats_clients: number | null
+          stats_experience: string | null
+          stats_projects: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string | null
+          cv_url?: string | null
+          id?: string | null
+          location?: string | null
+          name?: string | null
+          profile_image?: string | null
+          roles?: string[] | null
+          stats_awards?: number | null
+          stats_clients?: number | null
+          stats_experience?: string | null
+          stats_projects?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string | null
+          cv_url?: string | null
+          id?: string | null
+          location?: string | null
+          name?: string | null
+          profile_image?: string | null
+          roles?: string[] | null
+          stats_awards?: number | null
+          stats_clients?: number | null
+          stats_experience?: string | null
+          stats_projects?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
-      has_role: {
-        Args: {
-          _role: Database["public"]["Enums"]["app_role"]
-          _user_id: string
-        }
-        Returns: boolean
-      }
+      [_ in never]: never
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
