@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/hooks/useAuth';
-import { usePersonalInfo, useProjects, useExperiences, useSkills, useSocialLinks, Project, Experience, Skill, SocialLink } from '@/hooks/useCMSData';
+import { usePersonalInfoAdmin, useProjects, useExperiences, useSkills, useSocialLinks, Project, Experience, Skill, SocialLink } from '@/hooks/useCMSData';
 import { useResources, useUploadResource, useDeleteResource, Resource } from '@/hooks/useResources';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -25,7 +25,7 @@ const Admin = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  const { data: personalInfo, isLoading: loadingInfo } = usePersonalInfo();
+  const { data: personalInfo, isLoading: loadingInfo } = usePersonalInfoAdmin();
   const { data: projects, isLoading: loadingProjects } = useProjects();
   const { data: experiences, isLoading: loadingExperiences } = useExperiences();
   const { data: skills, isLoading: loadingSkills } = useSkills();
@@ -191,6 +191,7 @@ const Admin = () => {
     } else {
       toast.success('Personal info saved successfully!');
       queryClient.invalidateQueries({ queryKey: ['personal-info'] });
+      queryClient.invalidateQueries({ queryKey: ['personal-info-admin'] });
     }
   };
 
