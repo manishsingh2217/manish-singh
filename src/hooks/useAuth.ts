@@ -39,13 +39,16 @@ export const useAuth = () => {
   }, []);
 
   const checkAdminRole = async (userId: string) => {
-    // Server-side validated role check (SECURITY DEFINER function).
-    const { data, error } = await supabase.rpc('has_role', {
-      _user_id: userId,
-      _role: 'admin',
-    });
+    // UI hint only — all privileged operations are enforced server-side by RLS
+    // policies using the private.has_role() function.
+    const { data, error } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userId)
+      .eq('role', 'admin')
+      .maybeSingle();
 
-    setIsAdmin(!error && data === true);
+    setIsAdmin(!error && !!data);
   };
 
   const signIn = async (email: string, password: string) => {
