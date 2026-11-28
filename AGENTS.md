@@ -1,0 +1,1 @@
+Public resource reads are limited to the study materials and project categories shown on the public Resources page, preserving its listings while keeping other categories private.
