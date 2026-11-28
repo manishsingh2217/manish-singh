@@ -1,0 +1,6 @@
+- [ ] Inspect current auth, admin panel, navbar, and edge-function conventions.
+- [ ] Add the `super_admin` role and update server-enforced permissions.
+- [ ] Build restricted administrator invitations and role management; assign manish.singh.csee@gmail.com as the first super admin.
+- [ ] Add an administrator-only activity history for CMS and permission changes.
+- [ ] Add the profile photo to the brand and sign-in screen; remove self-service sign-up.
+- [ ] Verify the permission, invitation, logging, and sign-in flows; commit the changes.
