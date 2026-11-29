@@ -136,7 +136,7 @@ const ActivityLog = () => {
                   </div>
                   {record.changed_fields?.length > 0 && (
                     <p className="text-xs text-muted-foreground">
-                      {record.changed_fields.slice(0, 6).map((field) => field.replaceAll('_', ' ')).join(' · ')}
+                      {record.changed_fields.slice(0, 6).map((field) => field.replace(/_/g, ' ')).join(' · ')}
                       {record.changed_fields.length > 6 ? ' · more' : ''}
                     </p>
                   )}
